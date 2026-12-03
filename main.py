@@ -11,6 +11,8 @@ ENTRY = "The bus was on time, which startled me so much I got off at the wrong s
 
 
 def main() -> None:
+    # Validation gate (RULES.txt): entry must be 1-140 chars, not only whitespace.
+    assert 1 <= len(ENTRY) <= 140 and ENTRY.strip(), "entry fails 1-140 char gate"
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
